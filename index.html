@@ -19,6 +19,9 @@
 </head>
 
 <body>
+    <audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
     <div id="wrapper">
         <div class="flag__birthday">
             <img src="./images/1.png" alt="" width="350" class="flag__left">
@@ -51,6 +54,10 @@
                 <div class="date__of__birth">
                     <span></span>
                 </div>
+                <div class="candle" onclick="blowCandle()">
+  <div class="flame" id="flame"></div>
+  <div class="wax"></div>
+</div>
                 <div class="btn">
                     <button id="btn__letter">
                         <div class="mail">
@@ -139,7 +146,7 @@
                 <div class="card2">
                     <div class="card2-content">
                         <h3>To You!</h3>
-                        <h2>Happy Birthday
+                        <h2>Happy Birthday,
                             May your birthday be filled with overwhelming joy,
                             uncontrollable laughter, and all the sweetest things life has to offer!
                             This past year has been amazing, and I hope the next one brings you even more success,
@@ -155,7 +162,36 @@
             </div>
         </div>
     </div>
+<script>
+document.addEventListener("click", function () {
+  const music = document.getElementById("bgMusic");
+  music.volume = 0.3;
+  music.play();
+}, { once: true });
+</script>
+    <script>
+// Candle function
+let candleBlown = false;
 
+function blowCandle() {
+  if (!candleBlown) {
+    const flame = document.getElementById("flame");
+    flame.style.transition = "opacity 1s";
+    flame.style.opacity = "0";
+    candleBlown = true;
+    alert("Candle blown! Now click 'Click Here' to open your letter 😉"); // optional
+  }
+}
+
+// Letter click (existing)
+document.getElementById("letterBtn").addEventListener("click", function() {
+  if (candleBlown) {
+    document.getElementById("letter").style.display = "block";
+  } else {
+    alert("First blow the candle 🕯️");
+  }
+});
+</script>
 </body>
 <script>
     let datetxt = "3 January";
